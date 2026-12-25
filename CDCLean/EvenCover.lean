@@ -1,4 +1,8 @@
-import CDCLean.CubicLabeling
+module
+
+public import CDCLean.CubicLabeling
+
+@[expose] public section
 
 /-!
 # Exact indexed even covers in the cubic case

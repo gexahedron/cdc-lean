@@ -1,8 +1,12 @@
-import CDCLean.CubicTheorem
-import CDCLean.CycleDecomposition
-import CDCLean.Expansion
-import CDCLean.PathCut
-import CDCLean.JaegerKilpatrick
+module
+
+public import CDCLean.CubicTheorem
+public import CDCLean.CycleDecomposition
+public import CDCLean.Expansion
+public import CDCLean.PathCut
+public import CDCLean.JaegerKilpatrick
+
+@[expose] public section
 
 /-!
 # The assembled implication

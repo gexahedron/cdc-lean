@@ -1,4 +1,8 @@
-import CDCLean.SixFlow
+module
+
+public import CDCLean.SixFlow
+
+@[expose] public section
 
 /-!
 # Passing between the general and cubic encodings
@@ -50,7 +54,7 @@ def gammaFlowOfNowhereZero
     have hsigned :
         (∑ e : E, if K.endAt e 0 = v then f.val e else 0) +
           (∑ e : E, if K.endAt e 1 = v then f.val e else 0) = 0 := by
-      simpa [toFiniteGraph, FiniteGraph.IsFlow, sub_eq_add_neg] using h
+      simpa [toFiniteGraph, FiniteGraph.IsFlow, sub_eq_add_neg] using! h
     rw [← K.sum_incident_ends f.val v]
     simp only [Fin.sum_univ_two]
     rw [Finset.sum_add_distrib]

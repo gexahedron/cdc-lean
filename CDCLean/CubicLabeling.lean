@@ -1,5 +1,9 @@
-import CDCLean.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import CDCLean.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The cubic labeling argument

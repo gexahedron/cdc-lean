@@ -1,5 +1,9 @@
-import CDCLean.SixFlow
-import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+module
+
+public import CDCLean.SixFlow
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+
+@[expose] public section
 
 /-!
 # The group-order transfer step for nowhere-zero flows
@@ -485,12 +489,12 @@ theorem card_nowhereZeroFlows_eq_sum_zeroOn
   let good : Finset (G.Flows A) :=
     (Finset.univ : Finset E).inf fun e ↦ (G.badFlows A e)ᶜ
   let goodEquiv : G.GoodFlows A ≃ {f // f ∈ good} :=
-    { toFun := fun f ↦ ⟨⟨f.1.1, f.1.2⟩, by
+    { toFun := fun f ↦ ⟨f.1, by
           apply (mem_finset_inf Finset.univ
-            (fun e : E ↦ (G.badFlows A e)ᶜ) ⟨f.1.1, f.1.2⟩).2
+            (fun e : E ↦ (G.badFlows A e)ᶜ) f.1).2
           intro e _
           simpa [badFlows] using f.2 e⟩
-      invFun := fun f ↦ ⟨⟨f.1.1, f.1.2⟩, by
+      invFun := fun f ↦ ⟨f.1, by
           intro e
           have he := (mem_finset_inf Finset.univ
             (fun e : E ↦ (G.badFlows A e)ᶜ) f.1).mp f.2 e

@@ -1,5 +1,9 @@
-import CDCLean.CubicBridge
-import CDCLean.FlowCount
+module
+
+public import CDCLean.CubicBridge
+public import CDCLean.FlowCount
+
+@[expose] public section
 
 /-!
 # The certified cubic implication and its visible transfer boundary

@@ -1,7 +1,11 @@
-import CDCLean.GeneralGraph
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
-import Mathlib.Order.Partition.Finpartition
+module
+
+public import CDCLean.GeneralGraph
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+public import Mathlib.Order.Partition.Finpartition
+
+@[expose] public section
 
 /-!
 # Nash-Williams--Tutte tree packing
@@ -318,7 +322,7 @@ theorem firstDisconnectedColor_eq_some_of_spec {k : ℕ}
   classical
   unfold firstDisconnectedColor
   have hneed : G.NeedsRefinement χ P := ⟨c, hbad⟩
-  rw [dif_pos hneed]
+  rw [dite_eq_left hneed]
   let B : Finset (Fin k) :=
     Finset.univ.filter fun i : Fin k ↦
       ¬ G.InternallyConnected (colorClass χ i) P
@@ -462,7 +466,7 @@ theorem first_partition_is_residual_components [Nonempty V] {k : ℕ}
   have hfirst : G.firstDisconnectedColor χ ⊤ = some (Fin.last k) := by
     unfold firstDisconnectedColor
     have hneed : G.NeedsRefinement χ ⊤ := ⟨Fin.last k, hlast⟩
-    rw [dif_pos hneed]
+    rw [dite_eq_left hneed]
     let B : Finset (Fin (k + 1)) := Finset.univ.filter fun i ↦
       ¬ G.InternallyConnected (colorClass χ i) ⊤
     have hlast' : ¬ G.InternallyConnected (colorClass χ (Fin.last k)) ⊤ := by
@@ -802,7 +806,7 @@ theorem inside_induce_connected [Nonempty V] (S : Finset E) (P : Setoid V) (u : 
     (hS : G.InternallyConnected S P) :
     (G.supportGraph (G.insideEdges S P u)).induce {v | P.r v u} |>.Connected := by
   classical
-  letI : Nonempty (Set.Elem {v : V | P.r v u}) := ⟨⟨u, P.refl u⟩⟩
+  let : Nonempty (Set.Elem {v : V | P.r v u}) := ⟨⟨u, P.refl u⟩⟩
   refine { preconnected := ?_ }
   rintro ⟨x, hx⟩ ⟨y, hy⟩
   have hxy : P.r x y := P.trans hx (P.symm hy)
@@ -831,7 +835,7 @@ theorem quotientGraph_connected_of_connects [Nonempty V] (S : Finset E) (P : Set
     (hS : G.Connects S) :
     (G.quotientGraph S P).Connects Finset.univ := by
   classical
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   refine { preconnected := ?_ }
   intro q r
   induction q using Quotient.inductionOn with
@@ -887,7 +891,7 @@ theorem connects_of_internal_of_quotient_connects [Nonempty V]
     (hQ : (G.quotientGraph S P).Connects Finset.univ) :
     G.Connects S := by
   classical
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   refine { preconnected := ?_ }
   intro u v
   have huRel : P.r u (Quotient.out (Quotient.mk P u)) :=
@@ -976,7 +980,7 @@ theorem cyclicEdge_of_quotient_cyclic_of_internal [Nonempty V]
     (he : (G.quotientGraph S P).IsCyclicEdge Finset.univ e) :
     G.IsCyclicEdge S e.1 := by
   classical
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   have heCross : e.1 ∈ G.crossingClass S P := e.2
   have hpath :
       (G.quotientGraph S P).supportGraph (Finset.univ.erase e) |>.Reachable
@@ -1139,8 +1143,8 @@ theorem component_card_lt_of_not_cyclic [Nonempty V] {S : Finset E} {e : E}
     dsimp [K]
     rw [G.supportGraph_adj_iff S (G.endAt e 0) (G.endAt e 1)]
     exact ⟨G.loopless e, e, heS, Or.inl ⟨rfl, rfl⟩⟩
-  letI : Fintype H.ConnectedComponent := Fintype.ofFinite _
-  letI : Fintype K.ConnectedComponent := Fintype.ofFinite _
+  let : Fintype H.ConnectedComponent := Fintype.ofFinite _
+  let : Fintype K.ConnectedComponent := Fintype.ofFinite _
   have hlt := Fintype.card_lt_of_surjective_not_injective f hsurj hnotinj
   simpa [H, K, Nat.card_eq_fintype_card] using hlt
 
@@ -1206,7 +1210,7 @@ theorem exists_cyclic_of_disconnected_of_card_ge [Nonempty V] (S : Finset E)
       1 < Nat.card (G.supportGraph S).ConnectedComponent := by
     by_contra hnot
     have hle : Nat.card (G.supportGraph S).ConnectedComponent ≤ 1 := by omega
-    letI : Subsingleton (G.supportGraph S).ConnectedComponent :=
+    let : Subsingleton (G.supportGraph S).ConnectedComponent :=
       Finite.card_le_one_iff_subsingleton.mp hle
     apply hdisc
     refine { preconnected := ?_ }
@@ -1249,10 +1253,10 @@ theorem exists_isSpanningTree_subset_of_connects [Nonempty V] (S : Finset E)
     (hS : G.Connects S) :
     ∃ T : Finset E, T ⊆ S ∧ G.IsSpanningTree T := by
   classical
-  letI : Fintype (Sym2 V) := Fintype.ofFinite _
-  letI : Fintype (G.supportGraph S).edgeSet := Fintype.ofFinite _
+  let : Fintype (Sym2 V) := Fintype.ofFinite _
+  let : Fintype (G.supportGraph S).edgeSet := Fintype.ofFinite _
   obtain ⟨H, hHG, hHtree⟩ := hS.exists_isTree_le
-  letI : Fintype H.edgeSet := Fintype.ofFinite _
+  let : Fintype H.edgeSet := Fintype.ofFinite _
   have hpre : ∀ z : H.edgeFinset, ∃ e ∈ S, G.symEdge e = z.1 := by
     intro z
     have hz : z.1 ∈ (G.supportGraph S).edgeFinset :=
@@ -1273,7 +1277,7 @@ theorem exists_isSpanningTree_subset_of_connects [Nonempty V] (S : Finset E)
       z.1 = G.symEdge (f z) := (hfEq z).symm
       _ = G.symEdge (f w) := congrArg G.symEdge hzw
       _ = w.1 := hfEq w
-  letI : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
+  let : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
   have hHT : H ≤ G.supportGraph T := by
     rw [← SimpleGraph.edgeFinset_subset_edgeFinset]
     intro z hz
@@ -1299,7 +1303,7 @@ theorem supportGraph_isTree_of_spanningTree [Nonempty V] {T : Finset E}
     (hT : G.IsSpanningTree T) :
     (G.supportGraph T).IsTree := by
   classical
-  letI : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
+  let : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
   rw [SimpleGraph.isTree_iff_connected_and_card]
   refine ⟨hT.1, ?_⟩
   have hle : (G.supportGraph T).edgeFinset.card ≤ T.card := by
@@ -1318,7 +1322,7 @@ theorem symEdge_injOn_of_spanningTree [Nonempty V] {T : Finset E}
     (hT : G.IsSpanningTree T) :
     Set.InjOn G.symEdge T := by
   classical
-  letI : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
+  let : Fintype (G.supportGraph T).edgeSet := Fintype.ofFinite _
   have hHtree := G.supportGraph_isTree_of_spanningTree hT
   have hcard :
       (T.image G.symEdge).card = T.card := by
@@ -1330,20 +1334,8 @@ theorem symEdge_injOn_of_spanningTree [Nonempty V] {T : Finset E}
 
 omit [Fintype V] [DecidableEq V] in
 theorem isAcyclic_of_le {H K : SimpleGraph V} (hHK : H ≤ K)
-    (hK : K.IsAcyclic) : H.IsAcyclic := by
-  rw [SimpleGraph.isAcyclic_iff_path_unique]
-  intro u v p q
-  let f : H →g K := SimpleGraph.Hom.ofLE hHK
-  let p' : K.Path u v :=
-    ⟨p.1.map f, SimpleGraph.Walk.map_isPath_of_injective (fun _ _ h => h) p.2⟩
-  let q' : K.Path u v :=
-    ⟨q.1.map f, SimpleGraph.Walk.map_isPath_of_injective (fun _ _ h => h) q.2⟩
-  have hpq : p' = q' :=
-    (SimpleGraph.isAcyclic_iff_path_unique.mp hK) p' q'
-  have hwalk : p.1.map f = q.1.map f := congrArg Subtype.val hpq
-  apply Subtype.ext
-  exact (SimpleGraph.Walk.map_injective_of_injective
-    (fun _ _ h => h) u v) hwalk
+    (hK : K.IsAcyclic) : H.IsAcyclic :=
+  hK.anti hHK
 
 omit [DecidableEq V] [DecidableEq E] in
 /-- If every genuine tree edge used by a support walk is internal to a partition,
@@ -1511,7 +1503,7 @@ theorem connects_exchange_of_path_edge [Nonempty V]
       rw [hEq]
       exact he'path
     have hzq : z ∈ q.1.edges := by
-      simp [qH, SimpleGraph.Walk.edges_mapLe_eq_edges] at hzqH
+      simp [qH] at hzqH
       exact hzqH
     have hzD : z ∈ D.edgeSet := q.1.edges_subset_edgeSet hzq
     have hzD' : z ∈ H.edgeSet ∧ z ∉ (zs : Set (Sym2 V)) := by
@@ -2472,11 +2464,11 @@ theorem exists_internal_tree_subset [Nonempty V] (S : Finset E) (P : Setoid V) (
   let s : Set V := {v | P.r v u}
   let H₀ : SimpleGraph V := G.supportGraph (G.insideEdges S P u)
   let Hᵢ : SimpleGraph s := H₀.induce s
-  letI : Nonempty s := ⟨⟨u, P.refl u⟩⟩
+  let : Nonempty s := ⟨⟨u, P.refl u⟩⟩
   have hconn : Hᵢ.Connected := by
     simpa [Hᵢ, H₀, s] using G.inside_induce_connected S P u hS
   obtain ⟨H, hHHᵢ, hHtree⟩ := hconn.exists_isTree_le
-  letI : Fintype H.edgeSet := Fintype.ofFinite _
+  let : Fintype H.edgeSet := Fintype.ofFinite _
   have hpre : ∀ z : H.edgeFinset,
       ∃ e ∈ G.insideEdges S P u,
         G.symEdge e = Sym2.map (fun v : s => v.1) z.1 := by
@@ -2575,7 +2567,7 @@ theorem crossingClass_card_eq_of_spanningTree_of_internal [Nonempty V]
     (hTree : G.IsSpanningTree S) (hInt : G.InternallyConnected S P) :
     (G.crossingClass S P).card = Nat.card (Quotient P) - 1 := by
   classical
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   choose F hFsub hFcard using
     fun q : Quotient P =>
       G.exists_internal_tree_subset S P (Quotient.out q) hInt
@@ -2664,7 +2656,7 @@ theorem quotient_card_sub_one_le_crossingClass_card [Nonempty V]
     (S : Finset E) (P : Setoid V) (hS : G.Connects S) :
     Nat.card (Quotient P) - 1 ≤ (G.crossingClass S P).card := by
   classical
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   let Q := G.quotientGraph S P
   obtain ⟨T, hTuniv, hTtree⟩ :=
     Q.exists_isSpanningTree_subset_of_connects Finset.univ
@@ -2773,7 +2765,7 @@ theorem hasSuperfluousEdge_of_condition_of_disconnected [Nonempty V] {k : ℕ}
     apply hdisc
     exact G.connects_of_internal_of_quotient_connects
       (residualClass χ) P (hInt (Fin.last k)) hQ
-  letI : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
+  let : Nonempty (Quotient P) := Nonempty.map (Quotient.mk P) inferInstance
   have hcardQ :
       Fintype.card (Quotient P) - 1 ≤
         (Finset.univ :
@@ -2936,7 +2928,7 @@ theorem finiteLevelValue_spec {k : ℕ} {χ : E → Fin k} {e : E}
     G.HasFiniteLevel χ e (G.finiteLevelValue χ e) := by
   classical
   unfold finiteLevelValue
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Nat.find_spec h
 
 omit [DecidableEq V] [DecidableEq E] in
@@ -3222,7 +3214,7 @@ theorem minSuperfluousLevel_spec {k : ℕ} {χ : E → Fin (k + 1)}
   have hex : ∃ m, G.HasSuperfluousLevel χ m := by
     rcases h with ⟨e, m, hem⟩
     exact ⟨m, e, hem⟩
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Nat.find_spec hex
 
 omit [DecidableEq V] in
@@ -3232,7 +3224,7 @@ theorem minSuperfluousLevel_le {k : ℕ} {χ : E → Fin (k + 1)} {m : ℕ}
   classical
   unfold minSuperfluousLevel
   have hex : ∃ n, G.HasSuperfluousLevel χ n := ⟨m, hm⟩
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Nat.find_min' hex hm
 
 /-- The one graph-theoretic improvement furnished by the middle part of Kaiser's proof:

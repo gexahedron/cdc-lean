@@ -1,22 +1,26 @@
-import CDCLean.Basic
-import CDCLean.CubicLabeling
-import CDCLean.EvenCover
-import CDCLean.GeneralGraph
-import CDCLean.SixFlow
-import CDCLean.CubicBridge
-import CDCLean.CubicTheorem
-import CDCLean.FlowCount
-import CDCLean.CycleDecomposition
-import CDCLean.Expansion
-import CDCLean.PathCut
-import CDCLean.NashWilliams
-import CDCLean.JaegerKilpatrick
-import CDCLean.Main
+module
+
+public import CDCLean.Basic
+public import CDCLean.CubicLabeling
+public import CDCLean.EvenCover
+public import CDCLean.GeneralGraph
+public import CDCLean.SixFlow
+public import CDCLean.CubicBridge
+public import CDCLean.CubicTheorem
+public import CDCLean.FlowCount
+public import CDCLean.CycleDecomposition
+public import CDCLean.Expansion
+public import CDCLean.PathCut
+public import CDCLean.NashWilliams
+public import CDCLean.JaegerKilpatrick
+public import CDCLean.Main
+
+@[expose] public section
 
 /-!
-# The nowhere-zero 6-flow implication for cycle double covers
+# Cycle double covers for finite loopless bridgeless multigraphs
 
-This project formalizes the reduction described in the accompanying proof.  The only external
-mathematical premise of `cycleDoubleCover_of_sixFlow` is Seymour's nowhere-zero 6-flow theorem,
-supplied as an explicit theorem argument rather than declared as an axiom.
+`CDCLean.cycleDoubleCover_of_bridgeless` uses Jaeger–Kilpatrick's eight-flow theorem, proved
+in `CDCLean.JaegerKilpatrick`. The alternative implication `CDCLean.cycleDoubleCover_of_sixFlow`
+takes Seymour's nowhere-zero six-flow theorem as a hypothesis.
 -/

@@ -1,6 +1,10 @@
-import CDCLean.EvenCover
-import Mathlib.Data.Finite.Set
-import Mathlib.Data.Fintype.Sets
+module
+
+public import CDCLean.EvenCover
+public import Mathlib.Basic.Finite.Set
+public import Mathlib.Data.Fintype.Sets
+
+@[expose] public section
 
 /-!
 # General finite loopless multigraphs

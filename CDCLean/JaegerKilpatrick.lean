@@ -1,6 +1,10 @@
-import CDCLean.NashWilliams
-import CDCLean.CycleDecomposition
-import CDCLean.FlowCount
+module
+
+public import CDCLean.NashWilliams
+public import CDCLean.CycleDecomposition
+public import CDCLean.FlowCount
+
+@[expose] public section
 
 /-!
 # The Jaeger--Kilpatrick eight-flow theorem
@@ -149,7 +153,7 @@ theorem exists_even_superset_compl_of_spanningTree [Nonempty V]
   have hc_spec (e : E) (he : e ∈ S) :
       H.IsFlow (c e) ∧ c e e = 1 ∧ ∀ k ∈ S.erase e, c e k = 0 := by
     dsimp [c]
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact Classical.choose_spec (hcorr e he)
   let q : E → ℤ := ∑ e ∈ S, c e
   have hqflow : H.IsFlow q := by
@@ -221,9 +225,11 @@ theorem crossingEdges_doubleGraph_card (P : Setoid V) :
       2 * (H.crossingEdges P).card := by
   classical
   have hEq : (H.doubleGraph).crossingEdges P =
-      (H.crossingEdges P).product (Finset.univ : Finset (Fin 2)) := by
+      H.crossingEdges P ×ˢ (Finset.univ : Finset (Fin 2)) := by
     ext e
-    simp [crossingEdges, doubleGraph]
+    simp only [crossingEdges, Finset.mem_product, Finset.mem_filter, Finset.mem_univ,
+      true_and, and_true]
+    rfl
   rw [hEq]
   simp [Finset.card_product, Nat.mul_comm]
 
@@ -290,7 +296,7 @@ theorem sum_card_cut_classFinset (P : Setoid V) :
           exact hab (Quotient.sound hrel)
         have hmem : e ∈ H.crossingEdges P := by
           simp [crossingEdges, hnrel]
-        rw [if_pos hmem]
+        rw [ite_eq_left hmem]
         simpa [mem_cut_classFinset, a, b] using sum_xor_eq_two a b hab
     _ = 2 * (H.crossingEdges P).card := by
       calc
@@ -315,7 +321,7 @@ theorem doubleGraph_satisfiesTreePackingCondition_of_threeEdgeConnected [Nonempt
       simpa [Nat.card_eq_fintype_card] using
         (Fintype.card_le_one_iff_subsingleton.mpr hsub)
     omega
-  · letI : Nontrivial (Quotient P) := not_subsingleton_iff_nontrivial.mp hsub
+  · let : Nontrivial (Quotient P) := not_subsingleton_iff_nontrivial.mp hsub
     have hsum : (∑ _q : Quotient P, 3) ≤
         ∑ q : Quotient P, (H.cut (classFinset P q)).card := by
       apply Finset.sum_le_sum
@@ -493,7 +499,8 @@ theorem mem_contractEdge_cut_iff {e : E}
     f ∈ (H.contractEdge e).cut A ↔
       f.1 ∈ H.cut (H.contractionPullback e A) := by
   classical
-  simp [cut, Crosses, contractEdge]
+  simp only [cut, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp [Crosses, contractEdge]
 
 omit [DecidableEq V] [DecidableEq E] in
 /-- Contracting an edge and discarding the resulting loops preserves bridgelessness. -/
@@ -729,8 +736,7 @@ theorem nowhereZeroGammaFlow_of_contractEdge_of_twoCut
       (∑ e : E,
         ((if H.endAt e 0 ∈ (Finset.univ : Finset V) then φ e else 0) -
           (if H.endAt e 1 ∈ (Finset.univ : Finset V) then φ e else 0))) at h
-    rw [H.sum_cut_term_gamma_eq_sum_cut φ (Finset.univ : Finset V)] at h
-    simpa [cut, Crosses] using h
+    simpa using h
   have hcross₁ : H.Crosses S e₁ := (Finset.mem_filter.mp he₁).2
   have hendsZero : d (H.endAt e₁ 0) = 0 ∧ d (H.endAt e₁ 1) = 0 := by
     by_cases h0 : H.endAt e₁ 0 ∈ S
@@ -840,7 +846,7 @@ theorem contractEdge_connects_univ [Nonempty V] (e : E)
     (hconn : H.Connects Finset.univ) :
     (H.contractEdge e).Connects Finset.univ := by
   classical
-  letI : Nonempty (Quotient (H.contractEdgeSetoid e)) :=
+  let : Nonempty (Quotient (H.contractEdgeSetoid e)) :=
     Nonempty.map (Quotient.mk (H.contractEdgeSetoid e)) inferInstance
   refine { preconnected := ?_ }
   intro q r
@@ -921,7 +927,7 @@ theorem jaegerKilpatrickEightFlow_connected
     obtain ⟨e₁, e₂, he₁₂, hcut⟩ := Finset.card_eq_two.mp hcard
     have he₁ : e₁ ∈ K.cut S := by simp [hcut]
     have he₂ : e₂ ∈ K.cut S := by simp [hcut]
-    letI : Nonempty (Quotient (K.contractEdgeSetoid e₁)) :=
+    let : Nonempty (Quotient (K.contractEdgeSetoid e₁)) :=
       Nonempty.map (Quotient.mk (K.contractEdgeSetoid e₁)) inferInstance
     have hrec : Nonempty ((K.contractEdge e₁).NowhereZeroFlow Gamma) :=
       jaegerKilpatrickEightFlow_connected (K.contractEdge e₁)
@@ -978,7 +984,7 @@ theorem componentGraph_connects_univ
     (q : Quotient (H.componentSetoid Finset.univ)) :
     (H.componentGraph q).Connects Finset.univ := by
   classical
-  letI : Nonempty (H.ComponentVertex q) := by
+  let : Nonempty (H.ComponentVertex q) := by
     induction q using Quotient.inductionOn with
     | _ v => exact ⟨⟨v, rfl⟩⟩
   refine { preconnected := ?_ }
@@ -1115,7 +1121,7 @@ theorem jaegerKilpatrickEightFlow_of_nonempty [Nonempty V] (hb : H.Bridgeless) :
   have hcomp : ∀ q : Quotient P,
       Nonempty ((H.componentGraph q).NowhereZeroFlow Gamma) := by
     intro q
-    letI : Nonempty (H.ComponentVertex q) := by
+    let : Nonempty (H.ComponentVertex q) := by
       induction q using Quotient.inductionOn with
       | _ v => exact ⟨⟨v, rfl⟩⟩
     apply jaegerKilpatrickEightFlow_connected (H.componentGraph q)
@@ -1192,7 +1198,7 @@ theorem jaegerKilpatrickEightFlow_of_nonempty [Nonempty V] (hb : H.Bridgeless) :
             else 0) =
             if (H.componentGraph q).endAt e j =
                 (⟨v, rfl⟩ : H.ComponentVertex q) then (ψ q).val e else 0
-          rw [dif_pos e.2]
+          rw [dite_eq_left e.2]
           simp [hiff]
     rw [hsum 0, hsum 1]
     exact (ψ q).conservation ⟨v, rfl⟩
@@ -1207,15 +1213,15 @@ theorem jaegerKilpatrickEightFlow (hb : H.Bridgeless) :
   classical
   cases isEmpty_or_nonempty V with
   | inl hV =>
-      letI := hV
-      letI : IsEmpty E := ⟨fun e => isEmptyElim (H.endAt e 0)⟩
+      let := hV
+      let : IsEmpty E := ⟨fun e => isEmptyElim (H.endAt e 0)⟩
       refine ⟨⟨fun e => isEmptyElim e, ?_, ?_⟩⟩
       · intro v
         exact isEmptyElim v
       · intro e
         exact isEmptyElim e
   | inr hV =>
-      letI := hV
+      let := hV
       exact H.jaegerKilpatrickEightFlow_of_nonempty hb
 
 end FiniteGraph

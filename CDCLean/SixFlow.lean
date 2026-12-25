@@ -1,4 +1,8 @@
-import CDCLean.GeneralGraph
+module
+
+public import CDCLean.GeneralGraph
+
+@[expose] public section
 
 /-!
 # The elementary first step from a 6-flow

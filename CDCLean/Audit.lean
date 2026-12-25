@@ -1,11 +1,15 @@
-import CDCLean.Main
+module
+
+public import CDCLean.Main
+
+@[expose] public section
 
 /-!
 # Kernel trust audit
 
 Run this module directly to display the axiom dependencies of the critical construction.  The
 expected output contains only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
-The final Seymour-only theorem is included in the audit below.
+The audit covers both the six-flow implication and the unconditional cycle double cover theorem.
 -/
 
 #print axioms CDCLean.local_pair_parity

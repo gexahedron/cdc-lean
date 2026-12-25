@@ -1,5 +1,9 @@
-import CDCLean.GeneralGraph
-import Mathlib.Data.Finset.Card
+module
+
+public import CDCLean.GeneralGraph
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-!
 # From exact even edge covers to cycle double covers
@@ -177,7 +181,7 @@ theorem IndexedEvenDoubleCover.support_even (C : G.IndexedEvenDoubleCover) (s : 
   · simp [hz]
   · simp [edgeIncidence, ho]
 
-private theorem filter_flatMap_length {A B : Type*} (p : B → Bool)
+theorem filter_flatMap_length {A B : Type*} (p : B → Bool)
     (f : A → List B) (xs : List A) :
     ((xs.flatMap f).filter p).length =
       (xs.map fun x ↦ ((f x).filter p).length).sum := by

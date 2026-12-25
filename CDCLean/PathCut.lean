@@ -1,4 +1,8 @@
-import CDCLean.FlowCount
+module
+
+public import CDCLean.FlowCount
+
+@[expose] public section
 
 /-!
 # Integral path--cut dichotomy

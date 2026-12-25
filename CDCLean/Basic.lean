@@ -1,9 +1,13 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Tactic.FinCases
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Tactic.FinCases
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Finite cubic multigraphs and characteristic-two flows

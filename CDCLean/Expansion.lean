@@ -1,5 +1,9 @@
-import CDCLean.CubicBridge
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import CDCLean.CubicBridge
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 /-!
 # Vertex-ring expansion
@@ -28,7 +32,7 @@ structure RotationSystem where
 
 private theorem finRotate_ne_self_of_card_ne_one {n : ℕ} (hn : n ≠ 1) (a : Fin n) :
     finRotate n a ≠ a := by
-  haveI : NeZero n := a.neZero
+  have : NeZero n := a.neZero
   intro h
   rw [finRotate_apply] at h
   have hn2 : 2 ≤ n := by omega
@@ -87,9 +91,12 @@ theorem rotationPerm_ne (hne : ∀ v, G.degree v ≠ 1) (h : HalfEdge E) :
       (v : V) × G.halfEdgesAt v) = ⟨G.vertex h, ⟨h, rfl⟩⟩ at hs
   have hf : fiberCycle G (G.vertex h) ⟨h, rfl⟩ = ⟨h, rfl⟩ := by
     injection hs
-  have hi := congrArg (Fintype.equivFin (G.halfEdgesAt (G.vertex h))) hf
-  simp only [fiberCycle, Equiv.trans_apply, Equiv.apply_symm_apply] at hi
-  exact finRotate_ne_self_of_card_ne_one (hne (G.vertex h)) _ hi
+  let eh : G.halfEdgesAt (G.vertex h) := ⟨h, rfl⟩
+  let ef := Fintype.equivFin (G.halfEdgesAt (G.vertex h))
+  have hi := congrArg ef hf
+  change ef (ef.symm (finRotate _ (ef eh))) = ef eh at hi
+  rw [ef.apply_symm_apply] at hi
+  exact finRotate_ne_self_of_card_ne_one (hne (G.vertex h)) (ef eh) hi
 
 omit [DecidableEq E] in
 theorem rotationPerm_fiberTransitive (h k : HalfEdge E)
@@ -103,7 +110,7 @@ theorem rotationPerm_fiberTransitive (h k : HalfEdge E)
       (finRotate (Fintype.card (G.halfEdgesAt v)) :
         Fin (Fintype.card (G.halfEdgesAt v)) →
           Fin (Fintype.card (G.halfEdgesAt v)))^[n] (ef eh) = ef ek := by
-    haveI : NeZero (Fintype.card (G.halfEdgesAt v)) := (ef eh).neZero
+    have : NeZero (Fintype.card (G.halfEdgesAt v)) := (ef eh).neZero
     refine ⟨(ef ek - ef eh).val, ?_⟩
     rw [← finCycle_eq_finRotate_iterate]
     simp only [finCycle_apply]
@@ -202,7 +209,7 @@ abbrev ExpandedEdge (_G : FiniteGraph V E) := E ⊕ HalfEdge E
 
 variable (R : G.RotationSystem)
 
-private def expansionToEnd :
+def expansionToEnd :
     (G.ExpandedVertex × Fin 3) → (G.ExpandedEdge × Fin 2) := fun p ↦
   if p.2 = 0 then
     (Sum.inl p.1.1, p.1.2)
@@ -211,19 +218,19 @@ private def expansionToEnd :
   else
     (Sum.inr (R.next.symm p.1), 1)
 
-private def expansionFromEnd :
+def expansionFromEnd :
     (G.ExpandedEdge × Fin 2) → (G.ExpandedVertex × Fin 3)
   | (Sum.inl e, j) => ((e, j), 0)
   | (Sum.inr h, j) => if j = 0 then (h, 1) else (R.next h, 2)
 
 omit [DecidableEq V] [DecidableEq E] in
-private theorem expansion_left_inverse :
+theorem expansion_left_inverse :
     Function.LeftInverse (expansionFromEnd G R) (expansionToEnd G R) := by
   rintro ⟨h, i⟩
   fin_cases i <;> simp [expansionToEnd, expansionFromEnd]
 
 omit [DecidableEq V] [DecidableEq E] in
-private theorem expansion_right_inverse :
+theorem expansion_right_inverse :
     Function.RightInverse (expansionFromEnd G R) (expansionToEnd G R) := by
   rintro ⟨e, j⟩
   cases e with
@@ -318,7 +325,7 @@ theorem expansionGraph_bridgeless (hb : G.Bridgeless) :
     simp only [ringCross, chi, Crosses, expansionGraph_ring_endAt_zero,
       expansionGraph_ring_endAt_one]
     by_cases ha : h ∈ S <;> by_cases hb : R.next h ∈ S <;> simp [ha, hb]
-    all_goals decide
+    decide
   have hringSum : (∑ h : G.ExpandedVertex, ringCross h) = 0 := by
     simp_rw [hringPoint]
     rw [Finset.sum_add_distrib]
@@ -345,8 +352,8 @@ theorem expansionGraph_bridgeless (hb : G.Bridgeless) :
               rw [hx, Finset.mem_singleton]
               simp
             by_cases heq : h = h0
-            · rw [if_pos (hm.mpr heq), if_pos heq]
-            · rw [if_neg (hm.not.mpr heq), if_neg heq]
+            · rw [ite_eq_left (hm.mpr heq), ite_eq_left heq]
+            · rw [ite_eq_right (hm.not.mpr heq), ite_eq_right heq]
           _ = 1 := by simp
       rw [hringSum] at hsingle
       exact zero_ne_one hsingle
