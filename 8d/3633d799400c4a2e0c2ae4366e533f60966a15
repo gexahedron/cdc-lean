@@ -1,0 +1,77 @@
+CDCLean/CubicLabeling.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-6
+CDCLean/CubicTheorem.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-6
+lake-manifest.json
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1,8,11,18,28,38,48,58,68,78,88,91
+lean-toolchain
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1
+CDCLean/Main.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-9
+README.md
+  s_6571ce60caaaf6::t_5f0a89c56e5883 23,33
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 4,7,18-19
+  s_6571ce60caaaf6::t_f2665d92c20d6d 5,11,26,36
+VERIFICATION.md
+  s_6571ce60caaaf6::t_5f0a89c56e5883 1,3-5,7,9,12-13,15,18,20,22-23,25-28
+CDCLean/EvenCover.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-5
+CDCLean/Expansion.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-6
+  s_6571ce60caaaf6::t_94d16ae82787d2 212,221,227,233
+  s_6571ce60caaaf6::t_97d0ff7633e7b7 355-356
+  s_6571ce60caaaf6::t_edfdc1fb1c98d4 94-99
+  s_6571ce60caaaf6::t_4c87d12a1ed762 35,113
+  s_6571ce60caaaf6::t_a65540a28865a7 328
+CDCLean/JaegerKilpatrick.lean
+  s_6571ce60caaaf6::t_4c87d12a1ed762 324,502-503,739,849,930,987,1124,1216-1217,1224
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-7
+  s_6571ce60caaaf6::t_97d0ff7633e7b7 156,228,230-232,299,1201
+CDCLean/NashWilliams.lean
+  s_6571ce60caaaf6::t_97d0ff7633e7b7 325,469,2931,3217,3227
+  s_6571ce60caaaf6::t_4c87d12a1ed762 809,838,894,983,1146-1147,1213,1256-1257,1259,1280,1306,1325,1506,2467,2471,2570,2659,2768
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-8
+  s_6571ce60caaaf6::t_f2665d92c20d6d 1337-1338
+CDCLean/Basic.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-10
+CDCLean/Audit.lean
+  s_6571ce60caaaf6::t_37f30c6418006a 12
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-5
+CDCLean/CubicBridge.lean
+  s_6571ce60caaaf6::t_4c87d12a1ed762 57
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-5
+CDCLean/PathCut.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-5
+CDCLean/GeneralGraph.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-3,5-7
+  s_6571ce60caaaf6::t_556d343ea4fdf5 4
+CDCLean/FlowCount.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-6
+  s_6571ce60caaaf6::t_5eeb7ba13c2391 492,494,497
+CDCLean/SixFlow.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-5
+CDCLean.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-18
+  s_6571ce60caaaf6::t_1952754fc7ecfc 21,23-25
+lakefile.toml
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 8
+CDCLean/CycleDecomposition.lean
+  s_6571ce60caaaf6::t_1b0c0ba65dbf8f 1-6
+  s_6571ce60caaaf6::t_556d343ea4fdf5 184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8d3633d799400c4a2e0c2ae4366e533f60966a15",
+  "prompts": {},
+  "sessions": {
+    "s_6571ce60caaaf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2acfd-611c-78c3-b880-e89fedc40cd2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
